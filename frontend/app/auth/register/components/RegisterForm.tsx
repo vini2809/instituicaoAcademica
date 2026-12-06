@@ -1,0 +1,87 @@
+"use client";
+
+import Link from "next/link";
+
+export default function RegisterForm() {
+  function handleSubmit(e: any) {
+    e.preventDefault();
+  }
+
+  return (
+    <section className="w-full max-w-96 rounded-2xl border border-[#d9dfe5] bg-white px-8 py-9 shadow-sm">
+      <header className="mb-7 text-center">
+        <h1 className="text-2xl font-bold tracking-tight text-[#12243a]">
+          Criar conta Institucional
+        </h1>
+      </header>
+
+      <form className="space-y-5" onSubmit={handleSubmit}>
+        <div className="space-y-2">
+          <label
+            className="block text-sm font-medium text-[#172b40]"
+            htmlFor="full-name"
+          >
+            Nome Completo
+          </label>
+          <input
+            className="w-full rounded-lg border border-[#d7dfe7] bg-[#f7f7f8] px-3 py-2 text-sm text-[#172b40] outline-none placeholder:text-[#8994a3] focus:border-[#1d6689] focus:ring-2 focus:ring-[#1d6689]/20"
+            id="full-name"
+            name="name"
+            placeholder="Seu nome completo"
+            required
+            type="text"
+          />
+        </div>
+        <div className="space-y-2">
+          <label
+            className="block text-sm font-medium text-[#172b40]"
+            htmlFor="email"
+          >
+            E-mail
+          </label>
+          <input
+            className="w-full rounded-lg border border-[#d7dfe7] bg-[#f7f7f8] px-3 py-2 text-sm text-[#172b40] outline-none placeholder:text-[#8994a3] focus:border-[#1d6689] focus:ring-2 focus:ring-[#1d6689]/20"
+            id="email"
+            name="email"
+            placeholder="seu@email.com"
+            required
+            type="email"
+          />
+        </div>
+        <div className="space-y-2">
+          <label
+            className="block text-sm font-medium text-[#172b40]"
+            htmlFor="password"
+          >
+            Senha
+          </label>
+          <input
+            className="w-full rounded-lg border border-[#d7dfe7] bg-[#f7f7f8] px-3 py-2 text-sm text-[#172b40] outline-none placeholder:text-[#8994a3] focus:border-[#1d6689] focus:ring-2 focus:ring-[#1d6689]/20"
+            id="password"
+            minLength={8}
+            name="password"
+            placeholder="Mínimo de 8 caracteres"
+            required
+            type="password"
+          />
+        </div>
+        <button
+          className="w-full rounded-lg bg-[#1d6689] px-4 py-2.5 font-semibold text-white transition-colors hover:bg-[#185775] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d6689]"
+          type="submit"
+        >
+          Registrar
+        </button>
+      </form>
+
+      <p className="mt-6 text-center text-sm text-[#697586]">
+        Já tem conta?{" "}
+        <Link
+          className="font-medium text-[#1d6689] hover:underline focus-visible:underline"
+          href="/auth/login"
+        >
+          Entrar
+        </Link>
+      </p>
+    </section>
+  );
+}

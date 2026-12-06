@@ -1,7 +1,9 @@
+import LoginForm from "./components/LoginForm";
+
 export default function LoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-6xl font-bold">PÁGINA "AUTH/LOGIN"</h1>
+    <main className="flex min-h-screen items-center justify-center bg-[#f7f7f8] px-4 py-8">
+      <LoginForm />
     </main>
   );
 }

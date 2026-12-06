@@ -1,7 +1,9 @@
-export default function RegistrationPage() {
+import RegisterForm from "./components/RegisterForm";
+
+export default function RegisterPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-6xl font-bold">PÁGINA "AUTH/REGISTER"</h1>
+    <main className="flex min-h-screen items-center justify-center bg-[#f7f7f8] px-4 py-8">
+      <RegisterForm />
     </main>
   );
 }
