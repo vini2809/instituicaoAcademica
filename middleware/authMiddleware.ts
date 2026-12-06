@@ -23,7 +23,7 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction):
     const correspondencia = authorization?.split(' ');
 
     if (!correspondencia) {
-        res.status(401).json({ error: 'Token de autenticação não informado' })
+        res.status(401).json({ erro: 'Token de autenticação não informado' })
         return
     }
 
@@ -34,7 +34,7 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction):
         })
 
         if (!payload || typeof payload === 'string') {
-            res.status(401).json({ error: 'Token de autenticação inválido' })
+            res.status(401).json({ erro: 'Token de autenticação inválido' })
             return
         }
 
@@ -46,7 +46,7 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction):
         next()
     } catch (erro) {
         if (erro instanceof jwt.JsonWebTokenError) {
-            res.status(401).json({ error: 'Token de autenticação inválido ou expirado' })
+            res.status(401).json({ erro: 'Token de autenticação inválido ou expirado' })
             return
         }
 

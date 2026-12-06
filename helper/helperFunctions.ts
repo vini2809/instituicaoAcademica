@@ -19,10 +19,10 @@ export class HttpError extends Error {
 
 export function handleError(res: Response, erro: unknown): Response {
     if (erro instanceof HttpError) {
-        return res.status(erro.status).json({ error: erro.message })
+        return res.status(erro.status).json({ erro: erro.message })
     }
     console.log(erro)
-    return res.status(500).json({ error: 'Erro interno do servidor' })
+    return res.status(500).json({ erro: 'Erro interno do servidor' })
 }
 
 export function validarInput<T>(schema: Joi.ObjectSchema, input: unknown, parcial = false): T {
