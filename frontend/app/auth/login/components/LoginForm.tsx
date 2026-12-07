@@ -1,10 +1,38 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { loginUser } from "../services/loginService";
 
 export default function LoginForm() {
-  function handleSubmit(e: any) {
-    e.preventDefault();
+  const router = useRouter();
+
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
+  const [erro, setErro] = useState("");
+  const [carregando, setCarregando] = useState(false);
+
+  async function handleSubmit(event: any) {
+    event.preventDefault();
+
+    setErro("");
+    setCarregando(true);
+
+    try {
+      const token = await loginUser({ email, senha });
+
+      if (token === null) {
+        setErro("E-mail ou senha inválidos.");
+        return;
+      }
+
+      localStorage.setItem("token", token);
+      document.cookie = `token=${encodeURIComponent(token)}`;
+      router.replace("/");
+    } finally {
+      setCarregando(false);
+    }
   }
 
   return (
@@ -30,6 +58,8 @@ export default function LoginForm() {
             placeholder="seu@email.com"
             required
             type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
           />
         </div>
         <div className="space-y-2">
@@ -43,17 +73,25 @@ export default function LoginForm() {
             className="w-full rounded-lg border border-[#d7dfe7] bg-[#f7f7f8] px-3 py-2 text-sm text-[#172b40] outline-none placeholder:text-[#8994a3] focus:border-[#1d6689] focus:ring-2 focus:ring-[#1d6689]/20"
             id="password"
             minLength={8}
-            name="password"
+            name="senha"
             placeholder="••••••••"
             required
             type="password"
+            value={senha}
+            onChange={(event) => setSenha(event.target.value)}
           />
         </div>
+        {erro && (
+          <p aria-live="polite" className="text-sm text-red-700" role="alert">
+            {erro}
+          </p>
+        )}
         <button
-          className="w-full rounded-lg bg-[#1d6689] px-4 py-2.5 font-semibold text-white transition-colors hover:bg-[#185775] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d6689]"
+          className="w-full rounded-lg bg-[#1d6689] px-4 py-2.5 font-semibold text-white transition-colors hover:bg-[#185775] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1d6689] disabled:cursor-not-allowed disabled:opacity-70"
+          disabled={carregando}
           type="submit"
         >
-          Entrar
+          {carregando ? "Entrando..." : "Entrar"}
         </button>
       </form>
 
