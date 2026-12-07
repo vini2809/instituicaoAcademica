@@ -1,4 +1,7 @@
+"use client";
+
 import EntityPage from "../../components/EntityPage";
+import { listarAvaliacoes } from "./services/avaliacoesService";
 
 export default function AvaliacoesPage() {
   return (
@@ -10,6 +13,7 @@ export default function AvaliacoesPage() {
         { key: "idTurma", label: "Turma" },
         { key: "nota", label: "Nota" },
       ]}
+      loadData={listarAvaliacoes}
     />
   );
 }

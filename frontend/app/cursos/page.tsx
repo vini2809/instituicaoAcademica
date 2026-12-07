@@ -1,4 +1,7 @@
+"use client";
+
 import EntityPage from "../../components/EntityPage";
+import { listarCursos } from "./services/cursosService";
 
 export default function CursosPage() {
   return (
@@ -14,6 +17,7 @@ export default function CursosPage() {
         { key: "idEspacoFisico", label: "Espaço físico" },
         { key: "status", label: "Status" },
       ]}
+      loadData={listarCursos}
     />
   );
 }

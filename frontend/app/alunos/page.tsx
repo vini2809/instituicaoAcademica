@@ -1,4 +1,7 @@
+"use client";
+
 import EntityPage from "../../components/EntityPage";
+import { listarAlunos } from "./services/alunosService";
 
 export default function AlunosPage() {
   return (
@@ -11,6 +14,7 @@ export default function AlunosPage() {
         { key: "dataDeNascimento", label: "Data de nascimento" },
         { key: "status", label: "Status" },
       ]}
+      loadData={listarAlunos}
     />
   );
 }

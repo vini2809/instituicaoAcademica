@@ -1,4 +1,7 @@
+"use client";
+
 import EntityPage from "../../components/EntityPage";
+import { listarUsuarios } from "./services/usuariosService";
 
 export default function UsuariosPage() {
   return (
@@ -12,6 +15,7 @@ export default function UsuariosPage() {
         { key: "status", label: "Status" },
         { key: "dataDeCriacao", label: "Data de criação" },
       ]}
+      loadData={listarUsuarios}
     />
   );
 }

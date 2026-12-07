@@ -1,4 +1,7 @@
+"use client";
+
 import EntityPage from "../../components/EntityPage";
+import { listarEspacosFisicos } from "./services/espacosFisicosService";
 
 export default function EspacosFisicosPage() {
   return (
@@ -10,6 +13,7 @@ export default function EspacosFisicosPage() {
         { key: "endereco", label: "Endereço" },
         { key: "idInstituicao", label: "Instituição" },
       ]}
+      loadData={listarEspacosFisicos}
     />
   );
 }

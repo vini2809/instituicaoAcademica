@@ -1,4 +1,7 @@
+"use client";
+
 import EntityPage from "../../components/EntityPage";
+import { listarProfessores } from "./services/professoresService";
 
 export default function ProfessoresPage() {
   return (
@@ -13,6 +16,7 @@ export default function ProfessoresPage() {
         { key: "dataContratacao", label: "Data de contratação" },
         { key: "status", label: "Status" },
       ]}
+      loadData={listarProfessores}
     />
   );
 }

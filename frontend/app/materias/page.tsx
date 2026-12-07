@@ -1,4 +1,7 @@
+"use client";
+
 import EntityPage from "../../components/EntityPage";
+import { listarMaterias } from "./services/materiasService";
 
 export default function MateriasPage() {
   return (
@@ -14,6 +17,7 @@ export default function MateriasPage() {
         { key: "idMateriaPreRequisito", label: "Pré-requisito" },
         { key: "status", label: "Status" },
       ]}
+      loadData={listarMaterias}
     />
   );
 }

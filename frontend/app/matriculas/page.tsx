@@ -1,4 +1,7 @@
+"use client";
+
 import EntityPage from "../../components/EntityPage";
+import { listarMatriculas } from "./services/matriculasService";
 
 export default function MatriculasPage() {
   return (
@@ -11,6 +14,7 @@ export default function MatriculasPage() {
         { key: "dataMatricula", label: "Data da matrícula" },
         { key: "situacaoMatricula", label: "Situação" },
       ]}
+      loadData={listarMatriculas}
     />
   );
 }

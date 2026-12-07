@@ -1,4 +1,7 @@
+"use client";
+
 import EntityPage from "../../components/EntityPage";
+import { listarTurmas } from "./services/turmasService";
 
 export default function TurmasPage() {
   return (
@@ -14,6 +17,7 @@ export default function TurmasPage() {
         { key: "horaFim", label: "Fim" },
         { key: "status", label: "Status" },
       ]}
+      loadData={listarTurmas}
     />
   );
 }

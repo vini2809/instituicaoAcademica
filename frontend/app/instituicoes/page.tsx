@@ -1,4 +1,7 @@
+"use client";
+
 import EntityPage from "../../components/EntityPage";
+import { listarInstituicoes } from "./services/instituicoesService";
 
 export default function InstituicoesPage() {
   return (
@@ -10,6 +13,7 @@ export default function InstituicoesPage() {
         { key: "cnpj", label: "CNPJ" },
         { key: "dataDeFundacao", label: "Data de fundação" },
       ]}
+      loadData={listarInstituicoes}
     />
   );
 }
