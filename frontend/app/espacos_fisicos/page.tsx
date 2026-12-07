@@ -1,7 +1,15 @@
+import EntityPage from "../../components/EntityPage";
+
 export default function EspacosFisicosPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-6xl font-bold">PÁGINA "ESPACOS_FISICOS"</h1>
-    </main>
+    <EntityPage
+      title="Espaços físicos"
+      columns={[
+        { key: "id", label: "ID" },
+        { key: "nome", label: "Nome" },
+        { key: "endereco", label: "Endereço" },
+        { key: "idInstituicao", label: "Instituição" },
+      ]}
+    />
   );
 }

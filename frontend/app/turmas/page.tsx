@@ -1,7 +1,19 @@
+import EntityPage from "../../components/EntityPage";
+
 export default function TurmasPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-6xl font-bold">PÁGINA "TURMAS"</h1>
-    </main>
+    <EntityPage
+      title="Turmas"
+      columns={[
+        { key: "id", label: "ID" },
+        { key: "idProfessor", label: "Professor" },
+        { key: "idMateria", label: "Matéria" },
+        { key: "semestre", label: "Semestre" },
+        { key: "diaDaSemana", label: "Dia da semana" },
+        { key: "horaInicio", label: "Início" },
+        { key: "horaFim", label: "Fim" },
+        { key: "status", label: "Status" },
+      ]}
+    />
   );
 }

@@ -1,7 +1,15 @@
+import EntityPage from "../../components/EntityPage";
+
 export default function AvaliacoesPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-6xl font-bold">PÁGINA "AVALIACOES"</h1>
-    </main>
+    <EntityPage
+      title="Avaliações"
+      columns={[
+        { key: "id", label: "ID" },
+        { key: "idAluno", label: "Aluno" },
+        { key: "idTurma", label: "Turma" },
+        { key: "nota", label: "Nota" },
+      ]}
+    />
   );
 }

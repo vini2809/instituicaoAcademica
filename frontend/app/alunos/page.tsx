@@ -1,7 +1,16 @@
+import EntityPage from "../../components/EntityPage";
+
 export default function AlunosPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-6xl font-bold">PÁGINA "ALUNOS"</h1>
-    </main>
+    <EntityPage
+      title="Alunos"
+      columns={[
+        { key: "id", label: "ID" },
+        { key: "nome", label: "Nome" },
+        { key: "cpf", label: "CPF" },
+        { key: "dataDeNascimento", label: "Data de nascimento" },
+        { key: "status", label: "Status" },
+      ]}
+    />
   );
 }

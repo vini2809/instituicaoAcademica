@@ -1,7 +1,15 @@
+import EntityPage from "../../components/EntityPage";
+
 export default function InstituicoesPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-6xl font-bold">PÁGINA "INSTITUICOES"</h1>
-    </main>
+    <EntityPage
+      title="Instituições"
+      columns={[
+        { key: "id", label: "ID" },
+        { key: "nome", label: "Nome" },
+        { key: "cnpj", label: "CNPJ" },
+        { key: "dataDeFundacao", label: "Data de fundação" },
+      ]}
+    />
   );
 }

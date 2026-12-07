@@ -1,7 +1,19 @@
+import EntityPage from "../../components/EntityPage";
+
 export default function MateriasPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <h1 className="text-6xl font-bold">PÁGINA "MATERIAS"</h1>
-    </main>
+    <EntityPage
+      title="Matérias"
+      columns={[
+        { key: "id", label: "ID" },
+        { key: "nome", label: "Nome" },
+        { key: "descricao", label: "Descrição" },
+        { key: "cargaHoraria", label: "Carga horária" },
+        { key: "obrigatoriedade", label: "Obrigatoriedade" },
+        { key: "idCurso", label: "Curso" },
+        { key: "idMateriaPreRequisito", label: "Pré-requisito" },
+        { key: "status", label: "Status" },
+      ]}
+    />
   );
 }

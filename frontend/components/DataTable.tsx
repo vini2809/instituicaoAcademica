@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 
-type TableColumn = {
+export type TableColumn = {
   key: string;
   label: string;
 };
 
 type TableValue = string | number | null;
-type TableRow = Record<string, TableValue>;
+export type TableRow = Record<string, TableValue>;
 
 type DataTableProps = {
   columns: TableColumn[];
