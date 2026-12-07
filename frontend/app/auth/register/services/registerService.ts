@@ -1,4 +1,4 @@
-import axios from "axios";
+import apiClient from "../../../../lib/apiClient";
 
 type RegisterInput = {
   nome: string;
@@ -7,8 +7,8 @@ type RegisterInput = {
 };
 
 export async function registerUser(input: RegisterInput) {
-  const response = await axios.post(
-    "/api/auth/register",
+  const response = await apiClient.post(
+    "/auth/register",
     { ...input, permissao: "aluno" },
     {
       validateStatus: (status) =>

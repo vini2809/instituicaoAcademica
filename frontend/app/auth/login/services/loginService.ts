@@ -1,15 +1,13 @@
-import axios from "axios";
+import apiClient from "../../../../lib/apiClient";
 
 type LoginInput = {
   email: string;
   senha: string;
 };
 
-
-
 export async function loginUser(input: LoginInput) {
-  const response = await axios.post<{ token: string }>(
-    "/api/auth/login",
+  const response = await apiClient.post<{ sucesso: boolean }>(
+    "/auth/login",
     input,
     {
       validateStatus: (status) => status === 200 || status === 401,
@@ -20,5 +18,5 @@ export async function loginUser(input: LoginInput) {
     return null;
   }
 
-  return response.data.token;
+  return response.data.sucesso;
 }

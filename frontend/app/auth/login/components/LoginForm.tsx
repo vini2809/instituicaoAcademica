@@ -1,8 +1,10 @@
 "use client";
 
+import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { loginUser } from "../services/loginService";
 
 export default function LoginForm() {
@@ -13,23 +15,32 @@ export default function LoginForm() {
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(false);
 
-  async function handleSubmit(event: any) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     setErro("");
     setCarregando(true);
 
     try {
-      const token = await loginUser({ email, senha });
+      const autenticado = await loginUser({ email, senha });
 
-      if (token === null) {
+      if (!autenticado) {
         setErro("E-mail ou senha inválidos.");
         return;
       }
 
-      localStorage.setItem("token", token);
-      document.cookie = `token=${encodeURIComponent(token)}`;
       router.replace("/");
+    } catch (error: unknown) {
+      if (axios.isAxiosError<{ erro?: string }>(error)) {
+        setErro(
+          error.response?.data?.erro ??
+            (error.response
+              ? "Não foi possível concluir o acesso. Tente novamente."
+              : "Não foi possível conectar à API. Tente novamente."),
+        );
+      } else {
+        throw error;
+      }
     } finally {
       setCarregando(false);
     }

@@ -1,5 +1,6 @@
 "use client";
 
+import axios from "axios";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -30,6 +31,17 @@ export default function RegisterForm() {
         setErro("Este e-mail já está em uso. Tente entrar ou use outro.");
       } else {
         router.replace("/auth/login");
+      }
+    } catch (error: unknown) {
+      if (axios.isAxiosError<{ erro?: string }>(error)) {
+        setErro(
+          error.response?.data?.erro ??
+            (error.response
+              ? "Não foi possível concluir o cadastro. Tente novamente."
+              : "Não foi possível conectar à API. Tente novamente."),
+        );
+      } else {
+        throw error;
       }
     } finally {
       setCarregando(false);
